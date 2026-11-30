@@ -93,6 +93,7 @@ const Selected = (props) => {
             <div>
                 {showingDelete && <DeleteModal
                 name={titles.name}
+                type={titles.type}
                 id={titles._id}
                 close={hideDelete}
                 return={returnToLibrary}

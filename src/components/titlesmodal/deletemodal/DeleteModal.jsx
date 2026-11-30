@@ -5,19 +5,25 @@ import { API_BASE_URL } from "../../../config";
 
 const DeleteModal = (props) => {
     const [result, setResult] = useState("")
+    const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
 
     const deleteTitleFromServer = async (e) => {
         e.preventDefault();
-        setResult("Sending...")
+        setResult(toast("Sending Request", {style: {border: '1px solid rgba(124, 58, 237, 0.4)',padding: '16px',color: 'rgba(124, 58, 237, 0.4)', background: '#07070F'}, iconTheme: { primary: 'rgba(124, 58, 237, 0.4)', secondary: '#FFFAEE',}}))
+        await sleep(4000); 
 
         const response = await fetch(`${API_BASE_URL}/api/titles/${props.id}`,{
             method:"DELETE"
         });
 
         if (response.status===200){
-            setResult("Successfully Deleted")
+            setResult(toast.success(`${props.type} Sucessfully Deleted!`, {style: {border: '1px solid rgba(124, 58, 237, 0.4)',padding: '16px',color: 'rgba(124, 58, 237, 0.4)', background: '#07070F'}, iconTheme: { primary: 'rgba(124, 58, 237, 0.4)', secondary: '#FFFAEE',}, duration:1900}))
+            await sleep(2000)
             props.close()
             props.return()
+        } else {
+            setResult(toast.error("Error Editing Title"), {style: {border: '1px solid rgba(124, 58, 237, 0.4)',padding: '16px',color: 'rgba(124, 58, 237, 0.4)',background: '#07070F'}, iconTheme: {primary: 'rgba(124, 58, 237, 0.4)',secondary: '#FFFAEE',}})
+            await sleep(2000);
         }
     }
 
@@ -38,7 +44,6 @@ const DeleteModal = (props) => {
                         <button onClick={props.close} className="title-button">No</button>
                         <button className="title-button" onClick={deleteTitleFromServer}>Yes</button>
                     </p>
-                    <p className="section-label">{result}</p>
                 </div>
             </div>
         </div>

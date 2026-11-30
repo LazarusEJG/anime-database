@@ -6,10 +6,12 @@ import toast, { Toaster } from "react-hot-toast";
 const EditModal = (props) => {
     const [type, setType] = useState("Anime");
     const [result, setResult] = useState("")
+    const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
 
     const editTitleOnServer = async (e) => {
         e.preventDefault();
-        setResult("Sending...")
+        setResult(toast("Sending Request", {style: {border: '1px solid rgba(124, 58, 237, 0.4)',padding: '16px',color: 'rgba(124, 58, 237, 0.4)', background: '#07070F'}, iconTheme: { primary: 'rgba(124, 58, 237, 0.4)', secondary: '#FFFAEE',}}))
+        await sleep(4000); 
 
         const formData = new FormData(e.target);
         formData.set("rating", Number(e.target.rating.value))
@@ -21,12 +23,14 @@ const EditModal = (props) => {
         })
 
         if(response.status === 200) {
-            setResult("Sucessfully Edited")
+        setResult(toast.success(`${props.type} Sucessfully Updated!`, {style: {border: '1px solid rgba(124, 58, 237, 0.4)',padding: '16px',color: 'rgba(124, 58, 237, 0.4)', background: '#07070F'}, iconTheme: { primary: 'rgba(124, 58, 237, 0.4)', secondary: '#FFFAEE',}}))
+        await sleep(2000)
             props.close()
             props.updateTitle(await response.json())
             window.location.reload();
         } else {
-            setResult("Error Editing title")
+            setResult(toast.error("Error Editing Title"), {style: {border: '1px solid rgba(124, 58, 237, 0.4)',padding: '16px',color: 'rgba(124, 58, 237, 0.4)',background: '#07070F'}, iconTheme: {primary: 'rgba(124, 58, 237, 0.4)',secondary: '#FFFAEE',}})
+            await sleep(2000);
         }
     }
 
@@ -43,7 +47,7 @@ const EditModal = (props) => {
                 </div>
                 <div id="title-dialog-content">
                     <form id="title-add-form" onSubmit={editTitleOnServer}>
-                        <h1 className="section-label">Add Title</h1>
+                        <h1 className="section-label">Edit Title</h1>
                         <p>
                             <label className="section-label" htmlFor="name">Title Name:</label>
                             <input className="title-text-area" type="text" id="name" name="name" required minLength={3} defaultValue={props.name}/>
@@ -89,7 +93,6 @@ const EditModal = (props) => {
                         </p>
                         <p className="columns">
                             <button className="title-button" type="submit" >Edit</button>
-                            <p className="section-label">{result}</p>
                         </p>
                     </form>
                 </div>
