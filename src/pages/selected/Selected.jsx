@@ -57,10 +57,13 @@ const Selected = (props) => {
     return(
         <div>
             <section id="edit-links">
-                <a onClick={showEdit}>&#9998;</a>
-                <a onClick={showDelete}>&#x2715;</a>
+                
             </section>
-            <NavLink to={titles.type === "Anime" ? "/anime" : titles.type === "Manga" ? "/manga" : "/lightnovels"} id="back-btn" className="nav-link">Back to {titles.type === "Light Novel" ? "Light Novels" : titles.type}</NavLink>
+            <p>
+                <NavLink to={titles.type === "Anime" ? "/anime" : titles.type === "Manga" ? "/manga" : "/lightnovels"} id="back-btn" className="nav-link">Back to {titles.type === "Light Novel" ? "Light Novels" : titles.type}</NavLink>
+                <button className="selected-button" onClick={showEdit}>Edit</button>
+                <button className="selected-button" id="selected-delete" onClick={showDelete}>Delete</button>
+            </p>
             <DetailCard
             coverfull={titles.coverfull}
             rating={titles.rating}

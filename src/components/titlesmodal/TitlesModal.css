@@ -4,6 +4,7 @@
     display: block;
     color: #ffffff;
     text-align: center;
+    font-family: 'JetBrains Mono', monospace;
 }
 
 #title-add-container {
@@ -27,9 +28,10 @@
 }
 
 .title-button {
-    display: block;
+    display: inline;
     padding: 6px 12px;
     margin-left: 5px;
+    margin-bottom: 24px;
     font-size: 0.75rem;
     background-color: #07070F;
     color: #6e6b8f;
@@ -47,7 +49,12 @@
     transition: color 0.2s;
 }
 
-#title-button:hover {
+.title-button:hover {
     background-color: rgba(124, 58, 237, 0.15);
     color: #a78bfa;
+}
+
+#title-dialog-content h3{
+    margin-top: 2%;
+    font-family: 'JetBrains Mono', monospace;
 }

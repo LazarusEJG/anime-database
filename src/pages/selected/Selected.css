@@ -20,3 +20,20 @@
 #back-btn::before {
     content: "<";
 }
+
+.selected-button {
+    margin-left: 80%;
+    background-color: rgba(167, 139, 250, 0.1);
+    border-color: rgba(167, 139, 250, 0.2);
+    text-decoration: none;
+    color: #a78bfa;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.selected-button:hover {
+    color: #dbd5ee;
+}
+
+#selected-delete {
+    margin-left: 5px;
+}

@@ -40,10 +40,8 @@ const DeleteModal = (props) => {
                 </div>
                 <div id="title-dialog-content">
                     <h3>Are you sure you want to delete {props.name}?</h3>
-                    <p>
                         <button onClick={props.close} className="title-button">No</button>
                         <button className="title-button" onClick={deleteTitleFromServer}>Yes</button>
-                    </p>
                 </div>
             </div>
         </div>
