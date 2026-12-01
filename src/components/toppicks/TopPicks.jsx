@@ -8,16 +8,16 @@ const TopPicks = () => {
     const [pending, setPending] = useState(true);
     const [titles, setTitles] = useState([]);
     const topPickIds = [
-      "vivy-flourite-eyes-song",
-      "so-im-a-spider-so-what",
-      "bleach-tybw",
-      "tensura",
-      "bleach",
-      "berserk",
-      "fullmetal-alchemist-brotherhood",
-      "attack-on-titian",
-      "steins-gate",
-      "vinland-saga",
+      "6b0f38f5ea355ce030f27e35",
+      "6b0f38f5ea355ce030f27e3c",
+      "6b0f38f5ea355ce030f27e36",
+      "6b0f38f5ea355ce030f27e3f",
+      "6b0f38f5ea355ce030f27e37",
+      "6b0f3982333457f380b56737",
+      "6b0f38f5ea355ce030f27e38",
+      "6b0f38f5ea355ce030f27e39",
+      "6b0f38f5ea355ce030f27e3a",
+      "6b0f38f5ea355ce030f27e3b",
   ];
     
     useEffect(()=>{
