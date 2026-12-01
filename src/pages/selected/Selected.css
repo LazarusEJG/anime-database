@@ -43,3 +43,9 @@
         margin-left: 30%;
     }
 }
+
+@media(max-width:1150px) {
+    .selected-button {
+        margin-left: 70%;
+    }
+}
