@@ -7,6 +7,7 @@ const TitlesModal = (props) => {
     const [type, setType] = useState("Anime");
     const [prevSrc, setPrevSrc] = useState("");
     const [result, setResult] = useState("")
+    const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
 
     const uploadImage = (e) => {
         setPrevSrc(URL.createObjectURL(e.target.files[0]));
@@ -34,28 +35,17 @@ const TitlesModal = (props) => {
             "method": "POST",
             "body": formData
         })
-        setResult(response.status === 200 ? toast.success("Data Sent!", {
-            style: {
-                border: '1px solid rgba(124, 58, 237, 0.4)',
-                padding: '16px',
-                color: 'rgba(124, 58, 237, 0.4)',
-                background: '#07070F'
-            }, iconTheme: {
-                primary: 'rgba(124, 58, 237, 0.4)',
-                secondary: '#FFFAEE',
-            }
-        }) : toast.error("Error"), {
-            style: {
-                border: '1px solid rgba(124, 58, 237, 0.4)',
-                padding: '16px',
-                color: 'rgba(124, 58, 237, 0.4)',
-                background: '#07070F'
-            }, iconTheme: {
-                primary: 'rgba(124, 58, 237, 0.4)',
-                secondary: '#FFFAEE',
-            }
-        
-        })}
+
+        if(response.status === 200) {
+        setResult(toast.success(`${type} Sucessfully Added!`, {style: {border: '1px solid rgba(124, 58, 237, 0.4)',padding: '16px',color: 'rgba(124, 58, 237, 0.4)', background: '#07070F'}, iconTheme: { primary: 'rgba(124, 58, 237, 0.4)', secondary: '#FFFAEE',}}))
+        await sleep(2000)
+            props.close()
+            window.location.reload();
+        } else {
+            setResult(toast.error("Error Adding Title"), {style: {border: '1px solid rgba(124, 58, 237, 0.4)',padding: '16px',color: 'rgba(124, 58, 237, 0.4)',background: '#07070F'}, iconTheme: {primary: 'rgba(124, 58, 237, 0.4)',secondary: '#FFFAEE',}})
+            await sleep(2000);
+        }
+    }
 
     return (
         <div id="title-dialog" className="w3-modal">
