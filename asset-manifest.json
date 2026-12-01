@@ -1,14 +1,14 @@
 {
   "files": {
     "main.css": "/anime-database/static/css/main.894ec853.css",
-    "main.js": "/anime-database/static/js/main.455ed861.js",
+    "main.js": "/anime-database/static/js/main.593d1537.js",
     "static/media/profile-image-600x400.jpg": "/anime-database/static/media/profile-image-600x400.cfe0632e83f3b642d827.jpg",
     "index.html": "/anime-database/index.html",
     "main.894ec853.css.map": "/anime-database/static/css/main.894ec853.css.map",
-    "main.455ed861.js.map": "/anime-database/static/js/main.455ed861.js.map"
+    "main.593d1537.js.map": "/anime-database/static/js/main.593d1537.js.map"
   },
   "entrypoints": [
     "static/css/main.894ec853.css",
-    "static/js/main.455ed861.js"
+    "static/js/main.593d1537.js"
   ]
 }
