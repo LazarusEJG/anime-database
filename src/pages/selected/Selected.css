@@ -37,3 +37,9 @@
 #selected-delete {
     margin-left: 5px;
 }
+
+@media(max-width:640px) {
+    .selected-button {
+        margin-left: 30%;
+    }
+}
